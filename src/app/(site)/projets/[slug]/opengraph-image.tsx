@@ -35,8 +35,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   }
 
   return renderOgImage({
-    shortName: profile.shortName,
-    eyebrow: project ? `${project.number} — ${project.category}` : "Projets",
+    eyebrow: project ? project.category : "Projets",
     title: project?.title ?? "Tous mes projets",
     footer: `${profile.fullName} · ${profile.role}`,
   });

@@ -40,3 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+
+# CV généré et maquettes (la maquette contient le téléphone)
+/cv/out/
+/.superpowers/

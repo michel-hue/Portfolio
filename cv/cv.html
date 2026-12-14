@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  Source du CV (A4, 1 page). Ne pas ouvrir/imprimer directement :
+  `npm run cv` remplace les {{…}} et produit les PDF dans cv/out/.
+  Règles : aucun numéro de section, aucun nom de client ni de produit client,
+  pas de téléphone ni de quartier ici (injectés par le script, version complète seulement).
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>CV — Archange YEBOUET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{CSS_HREF}}" />
+  </head>
+  <body>
+    <div class="page">
+      {{DRAFT}}
+      <aside class="side">
+        <p class="mono first">Archange</p>
+        <h1 class="name">YEBOUET</h1>
+
+        <ul class="contact">
+          <li>{{ADDRESS}}</li>
+          <li>archangeyebouet5@gmail.com</li>
+          {{PHONE}}
+          <li>github.com/michel-hue</li>
+          <li class="site">{{SITE_LABEL}}</li>
+        </ul>
+
+        <section class="sec">
+          <h2 class="head mono">Compétences</h2>
+          <dl class="skills">
+            <dt>Web</dt>
+            <dd>Angular, React, Nuxt.js / Vue.js, HTML5 / CSS3, Tailwind CSS, Sass</dd>
+            <dt>Mobile</dt>
+            <dd>Flutter</dd>
+            <dt>Back-end</dt>
+            <dd>NestJS, API REST, authentification JWT</dd>
+            <dt>Outils</dt>
+            <dd>PostgreSQL, Git / GitHub, tests automatisés</dd>
+          </dl>
+        </section>
+
+        <section class="sec">
+          <h2 class="head mono">Certifications</h2>
+          <ul class="list">
+            <li>Azure AI Apps and Agents Developer Associate <span class="dim">AI-103 · Microsoft</span></li>
+            <li>AI Agent Builder Associate <span class="dim">AB-620 · Microsoft</span></li>
+            <li>GitHub Actions <span class="dim">Microsoft</span></li>
+            <li>Développement web et mobile <span class="dim">UVCI</span></li>
+          </ul>
+        </section>
+
+        <section class="sec">
+          <h2 class="head mono">Formation</h2>
+          <ul class="list">
+            <li>
+              <b>2023 — en cours</b><br />
+              Licence E-Administration et Transformation Digitale
+              <span class="dim">Université Virtuelle de Côte d’Ivoire</span>
+            </li>
+            <li>
+              <b>2023</b><br />
+              Baccalauréat série G1
+              <span class="dim">Lycée Technique d’Abidjan</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="sec">
+          <h2 class="head mono">Langues</h2>
+          <p>Français · Anglais (notions)</p>
+        </section>
+      </aside>
+
+      <main class="main">
+        <h2 class="title">Développeur web <span class="acc">et mobile</span></h2>
+        <p class="intro">
+          Étudiant en informatique à l’Université Virtuelle de Côte d’Ivoire, spécialisé en E-Administration et
+          Transformation Digitale. Passionné par le développement web et mobile, je m’intéresse à la conception de
+          solutions numériques innovantes. Créatif, rigoureux et orienté résultats, animé par la curiosité,
+          l’apprentissage continu et le goût du challenge.
+        </p>
+
+        <section class="sec">
+          <h2 class="head mono">Expérience</h2>
+          <article class="item">
+            <h3>Stage de développeur web et mobile · Syabe Technologies</h3>
+            <p class="mono meta">Sept. 2025 — sept. 2026 · Stage d’un an · Abidjan</p>
+            <p class="lead">Projets clients réalisés en équipe. Ma contribution :</p>
+            <ul class="bullets">
+              <li>Interfaces Angular de plateformes métier et contributions aux API NestJS</li>
+              <li>Application mobile Flutter de pointage d’agents de terrain</li>
+              <li>User stories, spécifications fonctionnelles et tests automatisés</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="sec">
+          <h2 class="head mono">Projets choisis</h2>
+
+          <article class="item">
+            <h3>Portail de dépôt des manifestes</h3>
+            <p class="mono meta">Stage · projet client en équipe</p>
+            <p class="desc">
+              Plateforme de dépôt des manifestes maritimes et aériens. J’ai développé les formulaires réactifs, le
+              dépôt de fichiers et la sécurité côté client (JWT).
+            </p>
+            <p class="tags"><span>Angular</span><span>NestJS</span><span>PostgreSQL</span></p>
+          </article>
+
+          <article class="item">
+            <h3>Pointage des agents</h3>
+            <p class="mono meta">Stage · projet client en équipe</p>
+            <p class="desc">
+              Pointage par sessions pour des agents de terrain. J’ai développé l’application Flutter et rédigé les
+              user stories et les spécifications.
+            </p>
+            <p class="tags"><span>Flutter</span><span>Angular</span><span>NestJS</span></p>
+          </article>
+
+          <article class="item">
+            <h3>Welly</h3>
+            <p class="mono meta">Projet personnel</p>
+            <p class="desc">Location de maisons : recherche et réservation, conçu et développé de A à Z.</p>
+            <p class="tags"><span>Nuxt.js</span><span>Sass</span></p>
+          </article>
+
+          <div class="more">
+            <div class="qr">{{QR_SVG}}</div>
+            <div>
+              <p><b>7 autres projets</b> — Workstore, Etal, QRPayPro…</p>
+              <p class="acc link">{{SITE_LABEL}} →</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

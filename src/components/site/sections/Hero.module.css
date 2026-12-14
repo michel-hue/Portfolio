@@ -1,0 +1,93 @@
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.content {
+  position: relative;
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  max-width: 80rem;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 1.5rem 4rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 9.5vw, 10rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.highlight {
+  border-radius: 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding-inline: 0.12em;
+}
+
+.bottom {
+  margin-top: 3.5rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.tagline {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.marquee {
+  position: relative;
+}
+
+@media (min-width: 48rem) {
+  .content {
+    padding-inline: 2.5rem;
+  }
+
+  .bottom {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+  }
+
+  .tagline {
+    font-size: 1.875rem;
+  }
+
+  .actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .title {
+    font-weight: 500;
+  }
+}

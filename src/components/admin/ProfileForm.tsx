@@ -4,6 +4,7 @@ import { saveProfile } from "@/actions/admin/content";
 import type { Profile } from "@/db/schema";
 import { Checkbox, Field } from "./Field";
 import { FormNotice, SubmitButton, useAdminForm } from "./FormParts";
+import { ResumeField } from "./ResumeField";
 import { UploadField } from "./UploadField";
 import styles from "./admin.module.css";
 
@@ -48,7 +49,7 @@ export function ProfileForm({ profile }: { profile: Profile | null }) {
         />
         <div className={styles.grid2}>
           <UploadField name="portraitUrl" label="Portrait (4:5)" aspect="4 / 5" defaultValue={p?.portraitUrl} error={e.portraitUrl} />
-          <UploadField name="resumeUrl" label="CV (PDF)" kind="pdf" defaultValue={p?.resumeUrl} error={e.resumeUrl} hint="Active les boutons « Télécharger le CV ». PDF, 5 Mo maximum." />
+          <ResumeField defaultValue={p?.resumeUrl ?? null} />
         </div>
       </fieldset>
 

@@ -1,50 +1,61 @@
-import Link from "next/link";
-import { cacheLife } from "next/cache";
-import { Logo } from "./Logo";
+import { NAVIGATION } from "@/lib/navigation";
+import { getCurrentYear } from "@/lib/year";
 import styles from "./Footer.module.css";
 
 type FooterProps = {
-  shortName?: string;
   fullName: string;
-  city: string;
+  role: string;
   githubUrl?: string | null;
   linkedinUrl?: string | null;
 };
 
-/** Année courante, mise en cache (recalculée au plus une fois par jour). */
-async function getCurrentYear() {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
-}
-
-export async function Footer({ shortName, fullName, city, githubUrl, linkedinUrl }: FooterProps) {
+export async function Footer({ fullName, role, githubUrl, linkedinUrl }: FooterProps) {
   const year = await getCurrentYear();
-  const external = { target: "_blank", rel: "noopener noreferrer" } as const;
+  const socials = [
+    { label: "LinkedIn", href: linkedinUrl },
+    { label: "GitHub", href: githubUrl },
+  ].filter((social): social is { label: string; href: string } => Boolean(social.href));
 
   return (
     <footer className={styles.footer}>
-      <div className={`container ${styles.inner}`}>
-        <Logo name={shortName} size="sm" />
-        <nav aria-label="Liens secondaires" className={styles.nav}>
-          <Link href="/">Accueil</Link>
-          <Link href="/projets">Projets</Link>
-          <Link href="/a-propos">À propos</Link>
-          <Link href="/contact">Contact</Link>
-          {githubUrl && (
-            <a href={githubUrl} {...external}>
-              GitHub
-            </a>
-          )}
-          {linkedinUrl && (
-            <a href={linkedinUrl} {...external}>
-              LinkedIn
-            </a>
-          )}
+      <div className={`${styles.row} ${styles.top}`}>
+        <div>
+          <p className={styles.name}>{fullName}</p>
+          <p className={styles.role}>{role}</p>
+        </div>
+
+        <nav aria-label="Pied de page">
+          <ul className={styles.links}>
+            {NAVIGATION.map((item) => (
+              <li key={item.href}>
+                <a href={`/${item.href}`} className={styles.link}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            {socials.map((social) => (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.link}
+                >
+                  {social.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
-        <span>
-          © {year} {fullName} · Fait à {city}
-        </span>
+      </div>
+
+      <div className={`${styles.row} ${styles.bottom}`}>
+        <p>
+          © {year} {fullName}. Tous droits réservés.
+        </p>
+        <a href="#top" className={styles.link}>
+          Haut de page ↑
+        </a>
       </div>
     </footer>
   );

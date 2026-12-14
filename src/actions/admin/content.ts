@@ -123,8 +123,10 @@ export async function saveCertification(_prev: FormState, formData: FormData): P
 export async function deleteCertification(formData: FormData) {
   await requireAdmin();
   const id = idSchema.parse(formData.get("id"));
+  // Le PDF éventuel part avec (ON DELETE CASCADE).
   await db.delete(schema.certifications).where(eq(schema.certifications.id, id));
   updateTag(CACHE_TAGS.certifications);
+  updateTag(CACHE_TAGS.certificationFiles);
   refresh();
 }
 

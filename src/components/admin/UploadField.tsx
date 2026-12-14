@@ -2,13 +2,13 @@
 
 import { useId, useRef, useState } from "react";
 import Image from "next/image";
-import { FileText, Upload } from "lucide-react";
+import { Upload } from "lucide-react";
 import { ACCEPT, uploadToCloudinary, type UploadKind } from "./upload";
 import styles from "./inputs.module.css";
 import admin from "./admin.module.css";
 
 /**
- * Un fichier (couverture, portrait, CV) envoyé sur Cloudinary.
+ * Une image (couverture, portrait) envoyée sur Cloudinary.
  * L'URL obtenue est envoyée avec le formulaire dans le champ caché `name`.
  */
 export function UploadField({
@@ -58,16 +58,9 @@ export function UploadField({
       </span>
 
       {url ? (
-        kind === "pdf" ? (
-          <a href={url} target="_blank" rel="noopener noreferrer" className={styles.fileLink}>
-            <FileText size={18} strokeWidth={1.75} aria-hidden="true" />
-            Voir le fichier actuel
-          </a>
-        ) : (
-          <div className={styles.preview} style={{ aspectRatio: aspect }}>
-            <Image src={url} alt="" fill sizes="320px" className={styles.previewImage} />
-          </div>
-        )
+        <div className={styles.preview} style={{ aspectRatio: aspect }}>
+          <Image src={url} alt="" fill sizes="320px" className={styles.previewImage} />
+        </div>
       ) : (
         <p className={admin.hint}>Aucun fichier.</p>
       )}
@@ -99,7 +92,7 @@ export function UploadField({
         aria-labelledby={`${id}-label`}
       />
       <p className={admin.hint}>
-        {hint ?? (kind === "pdf" ? "PDF, 5 Mo maximum." : "JPG, PNG ou WebP, 5 Mo maximum.")}
+        {hint ?? "JPG, PNG ou WebP, 5 Mo maximum."}
       </p>
       {shownError && (
         <p className={admin.error} role="alert">

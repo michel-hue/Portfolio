@@ -4,7 +4,6 @@ export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 Mo
 
 export const ACCEPT = {
   image: "image/jpeg,image/png,image/webp",
-  pdf: "application/pdf",
 } as const;
 
 export type UploadKind = keyof typeof ACCEPT;
@@ -23,7 +22,7 @@ type Signature = {
 export async function uploadToCloudinary(file: File, kind: UploadKind): Promise<string> {
   const allowed = ACCEPT[kind].split(",");
   if (!allowed.includes(file.type)) {
-    throw new Error(kind === "pdf" ? "Seuls les PDF sont acceptés." : "Formats acceptés : JPG, PNG, WebP.");
+    throw new Error("Formats acceptés : JPG, PNG, WebP.");
   }
   if (file.size > MAX_UPLOAD_BYTES) {
     throw new Error("Fichier trop lourd : 5 Mo maximum.");
@@ -31,8 +30,6 @@ export async function uploadToCloudinary(file: File, kind: UploadKind): Promise<
 
   const signRes = await fetch("/api/upload", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ kind }),
   });
   if (signRes.status === 401) throw new Error("Session expirée : reconnecte-toi.");
   if (!signRes.ok) throw new Error("Impossible de préparer l’envoi.");

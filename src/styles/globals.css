@@ -7,12 +7,16 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
+  background: var(--bg);
   -webkit-text-size-adjust: 100%;
 }
 
-html[data-theme="light"] {
-  color-scheme: light;
+/* Mobile : base réduite à 15,5 px, tout ce qui est en rem (textes, espacements) suit. */
+@media (max-width: 47.99rem) {
+  html {
+    font-size: 96.875%;
+  }
 }
 
 body {
@@ -21,10 +25,12 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 26px;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -34,7 +40,9 @@ h4,
 p,
 ul,
 ol,
-figure {
+figure,
+dl,
+dd {
   margin: 0;
 }
 
@@ -65,23 +73,59 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---- Site public : remise à zéro façon Tailwind (preflight) ---- */
+
+:where(.site) a {
+  color: inherit;
+  text-decoration: inherit;
+  transition: none;
+}
+
+:where(.site) ul,
+:where(.site) ol {
+  list-style: none;
+  padding: 0;
+}
+
+:where(.site) button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:where(.site) h1,
+:where(.site) h2,
+:where(.site) h3,
+:where(.site) h4 {
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 /* ---- Mise en page ---- */
 
-/* Conteneur 1120px de contenu (padding en plus, comme les maquettes). */
+/* max-w-7xl + px-6 / md:px-10 (référence). */
 .container {
-  box-sizing: content-box;
-  max-width: 1120px;
+  width: 100%;
+  max-width: 80rem;
   margin-inline: auto;
-  padding-inline: clamp(16px, 5vw, 64px);
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: 2.5rem;
+  }
 }
 
 .visually-hidden {
@@ -97,15 +141,15 @@ a:hover {
 }
 
 .skip-link {
-  position: absolute;
-  top: var(--space-2);
-  left: var(--space-2);
-  z-index: 100;
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 80;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-full);
   background: var(--accent);
   color: var(--on-accent);
-  font-weight: 500;
+  font-size: 0.875rem;
   text-decoration: none;
   transform: translateY(-200%);
 }
@@ -114,7 +158,7 @@ a:hover {
   transform: none;
 }
 
-/* ---- Typographie (tailles des maquettes, réduites sur mobile) ---- */
+/* ---- Typographie (admin et pages internes) ---- */
 
 .display,
 .h1,
@@ -148,63 +192,100 @@ a:hover {
   }
 }
 
-/* ---- Animations ---- */
+/* ---- Effets de la référence ---- */
 
-@keyframes dot-in {
-  0% {
-    transform: scale(0);
-  }
-  70% {
-    transform: scale(1.25);
-  }
-  100% {
-    transform: scale(1);
-  }
+/* Grille discrète en arrière-plan du hero, masquée vers les bords */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  opacity: 0.35;
 }
 
-@keyframes rise {
+/* Soulignement animé des liens de navigation (visible aussi sur la section active) */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+
+.link-underline:hover::after,
+.link-underline[aria-current="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Bandeau défilant des technologies */
+@keyframes marquee {
   from {
-    opacity: 0;
-    transform: translateY(16px);
+    transform: translateX(0);
   }
   to {
-    opacity: 1;
-    transform: none;
+    transform: translateX(-50%);
   }
 }
 
-/* Apparition au chargement (contenu visible dès l'arrivée) : CSS seul, sans attendre JS. */
-.rise {
-  animation: rise var(--dur-slow) var(--ease-out) both;
-  animation-delay: var(--reveal-delay, 0ms);
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
 }
 
-/* Apparition au défilement : masqué seulement si JS est actif
-   (classe `js` posée sur <html> par le script du layout). */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity var(--dur-slow) var(--ease-out),
-    transform var(--dur-slow) var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
 }
 
-.js .reveal.is-in {
-  opacity: 1;
-  transform: none;
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
 }
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ---- Mouvement réduit ---- */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
+  .marquee-track {
+    animation: none;
   }
-  .js .reveal {
-    opacity: 1;
-    transform: none;
+
+  .link-underline::after {
+    transition: none;
   }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Filet de sécurité : JavaScript absent après 3 s → contenu visible sans animation. */
+html.reveal-fallback [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Section ciblée depuis le menu mobile : focus posé par script, sans cadre. */
+:where(.site) section[tabindex="-1"]:focus {
+  outline: none;
 }

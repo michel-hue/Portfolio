@@ -180,7 +180,7 @@ export const profileSchema = z.object({
   githubUrl: optionalUrl,
   linkedinUrl: optionalUrl,
   portraitUrl: optionalCloudinaryUrl,
-  resumeUrl: optionalCloudinaryUrl,
+  // resumeUrl : géré par /api/resume (dépôt direct), jamais par ce formulaire.
   available: z.boolean(),
   availableFrom: optionalText(60),
   responseTime: requiredText("Délai de réponse", 20),

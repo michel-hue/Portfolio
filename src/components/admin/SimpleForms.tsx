@@ -116,7 +116,7 @@ export function CertificationForm({ certification: c }: { certification?: Certif
         <Field label="N° de certificat" name="credentialId" defaultValue={c?.credentialId ?? ""} error={e.credentialId} className={forms.small} optional />
         <Field label="Ordre" name="order" type="number" min={0} defaultValue={c?.order ?? 0} error={e.order} className={forms.tiny} />
       </div>
-      <Field label="Lien de vérification" name="credentialUrl" type="url" defaultValue={c?.credentialUrl ?? ""} error={e.credentialUrl} placeholder="https://learn.microsoft.com/…" optional />
+      <Field label="Lien de vérification" name="credentialUrl" type="url" defaultValue={c?.credentialUrl ?? ""} error={e.credentialUrl} placeholder="https://learn.microsoft.com/…" optional hint="Pas de lien en ligne ? Laisse vide et dépose le PDF sous le formulaire, une fois la certification ajoutée." />
       <div className={styles.rowActions}>
         <SubmitButton pending={pending} variant={c ? "default" : "primary"}>
           {c ? "Enregistrer" : "Ajouter la certification"}

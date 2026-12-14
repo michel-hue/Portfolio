@@ -1,0 +1,66 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 11, 12, 0.4);
+}
+
+.dialog {
+  position: relative;
+  max-height: 92svh;
+  width: 100%;
+  max-width: 56rem;
+  overflow-y: auto;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--bg);
+  padding: 1.5rem;
+}
+
+.top {
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.full,
+.close {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  transition: color 0.15s;
+}
+
+.full {
+  color: var(--ink-muted);
+}
+
+.full:hover {
+  color: var(--ink);
+}
+
+.close:hover {
+  color: var(--ink-muted);
+}
+
+@media (min-width: 48rem) {
+  .layer {
+    align-items: center;
+    padding: 2rem;
+  }
+
+  .dialog {
+    border-radius: 1.5rem;
+    padding: 3rem;
+  }
+}

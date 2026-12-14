@@ -29,6 +29,20 @@
       "when": 1795187680534,
       "tag": "0003_certifications",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797246378422,
+      "tag": "0004_resume",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797250201032,
+      "tag": "0005_certification_files",
+      "breakpoints": true
     }
   ]
 }

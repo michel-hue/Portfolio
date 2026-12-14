@@ -8,3 +8,6 @@ export type MessageTopic = (typeof MESSAGE_TOPICS)[number];
 
 export const EXPERIENCE_KINDS = ["work", "education"] as const;
 export type ExperienceKind = (typeof EXPERIENCE_KINDS)[number];
+
+/** Texte du logo (suivi du point accent), sur le site et les images de partage. */
+export const LOGO_TEXT = "developpeur";

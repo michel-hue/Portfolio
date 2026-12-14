@@ -1,0 +1,96 @@
+.section {
+  border-top: 1px solid var(--line);
+  padding-block: 7rem;
+}
+
+.row {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: all 0.5s ease-out;
+}
+
+.inner {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 2rem;
+  transition: all 0.5s ease-out;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.summary {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ink-muted);
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-content: flex-start;
+}
+
+.item {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.375rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  transition: border-color 0.3s;
+}
+
+@media (min-width: 48rem) {
+  .section {
+    padding-block: 10rem;
+  }
+
+  .inner {
+    grid-template-columns: 1fr 1.3fr;
+    align-items: baseline;
+    padding-block: 3rem;
+  }
+
+  .title {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+/* Effets de survol réservés à la souris : rien au toucher sur mobile. */
+@media (hover: hover) and (pointer: fine) {
+  .row:hover .bar {
+    width: 0.375rem;
+  }
+
+  .row:hover .item {
+    border-color: var(--ink);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
+  .row:hover .inner {
+    padding-left: 1.5rem;
+  }
+}

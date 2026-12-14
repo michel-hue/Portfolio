@@ -1,0 +1,100 @@
+.section {
+  border-top: 1px solid var(--line);
+  padding-block: 7rem;
+}
+
+.grid {
+  display: grid;
+  gap: 4rem;
+}
+
+.paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  color: var(--ink-muted);
+}
+
+.principles {
+  margin-top: 4rem;
+}
+
+.principle {
+  display: grid;
+  gap: 0.5rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1.5rem;
+}
+
+.principle:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.principleTitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.principleText {
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--ink-muted);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--surface);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.placeholder {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 600;
+  color: var(--line);
+}
+
+.dot {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+@media (min-width: 48rem) {
+  .section {
+    padding-block: 10rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 0.8fr;
+    gap: 6rem;
+  }
+
+  .paragraphs {
+    font-size: 1.25rem;
+  }
+
+  .principle {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 1.5rem;
+  }
+}
