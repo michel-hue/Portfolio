@@ -21,12 +21,12 @@
   flex: 1;
   flex-direction: column;
   justify-content: center;
-  padding: 8rem 1.5rem 4rem;
+  padding: 7rem 1.5rem 3rem;
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(2.125rem, 9.5vw, 10rem);
+  font-size: clamp(2.25rem, 9vw, 7rem);
   font-weight: 600;
   line-height: 0.92;
   letter-spacing: -0.04em;
@@ -40,9 +40,9 @@
 }
 
 .bottom {
-  margin-top: 3.5rem;
+  margin-top: 2.5rem;
   display: grid;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
 .tagline {
@@ -78,7 +78,7 @@
   }
 
   .tagline {
-    font-size: 1.875rem;
+    font-size: 1.5rem;
   }
 
   .actions {

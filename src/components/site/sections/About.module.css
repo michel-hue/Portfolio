@@ -1,11 +1,11 @@
 .section {
   border-top: 1px solid var(--line);
-  padding-block: 7rem;
+  padding-block: 4.5rem;
 }
 
 .grid {
   display: grid;
-  gap: 4rem;
+  gap: 3rem;
 }
 
 .paragraphs {
@@ -18,7 +18,7 @@
 }
 
 .principles {
-  margin-top: 4rem;
+  margin-top: 2.5rem;
 }
 
 .principle {
@@ -36,7 +36,7 @@
   font-family: var(--font-display);
   font-size: 1.25rem;
   line-height: 1.75rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.025em;
 }
 
@@ -81,12 +81,12 @@
 
 @media (min-width: 48rem) {
   .section {
-    padding-block: 10rem;
+    padding-block: 6.5rem;
   }
 
   .grid {
     grid-template-columns: 1fr 0.8fr;
-    gap: 6rem;
+    gap: 4rem;
   }
 
   .paragraphs {

@@ -12,10 +12,15 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Mobile : base réduite à 15,5 px, tout ce qui est en rem (textes, espacements) suit. */
+/* Site public : base réduite (14 px desktop, 14,5 px mobile) ; tout ce qui est en rem
+   (textes, espacements) suit. L'admin garde la base du navigateur. */
+html:has(.site) {
+  font-size: 87.5%;
+}
+
 @media (max-width: 47.99rem) {
-  html {
-    font-size: 96.875%;
+  html:has(.site) {
+    font-size: 90.625%;
   }
 }
 
