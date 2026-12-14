@@ -1,5 +1,5 @@
 .heading {
-  margin-bottom: 4rem;
+  margin-bottom: 2.5rem;
 }
 
 .kicker {
@@ -12,18 +12,18 @@
 }
 
 .title {
-  margin-top: 1.5rem;
-  max-width: 56rem;
+  margin-top: 1rem;
+  max-width: 52rem;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 6vw, 5rem);
+  font-size: clamp(1.75rem, 4.2vw, 3.5rem);
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -0.03em;
 }
 
 @media (min-width: 48rem) {
   .heading {
-    margin-bottom: 6rem;
+    margin-bottom: 3.5rem;
   }
 }
 

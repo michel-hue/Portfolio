@@ -1,11 +1,11 @@
 /* border-t border-line py-28 md:py-40 (référence). */
 .section {
   border-top: 1px solid var(--line);
-  padding-block: 7rem;
+  padding-block: 4.5rem;
 }
 
 @media (min-width: 48rem) {
   .section {
-    padding-block: 10rem;
+    padding-block: 6.5rem;
   }
 }
