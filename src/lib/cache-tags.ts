@@ -5,4 +5,6 @@ export const CACHE_TAGS = {
   skills: "skills",
   experiences: "experiences",
   certifications: "certifications",
+  resume: "resume",
+  certificationFiles: "certification-files",
 } as const;

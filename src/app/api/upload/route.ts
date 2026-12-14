@@ -1,25 +1,18 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
-import { signUpload, type UploadKind } from "@/lib/cloudinary";
+import { signUpload } from "@/lib/cloudinary";
 
 /**
- * POST /api/upload { kind: "image" | "pdf" }
- * Renvoie une signature d'upload Cloudinary. Réservé à l'admin connecté.
+ * POST /api/upload
+ * Renvoie une signature d'upload d'image Cloudinary. Réservé à l'admin connecté.
+ * (Le CV n'y passe plus : voir /api/resume.)
  */
-export async function POST(request: Request) {
+export async function POST() {
   if (!(await isAdmin())) {
     return NextResponse.json({ error: "Non autorisé." }, { status: 401 });
   }
 
-  let kind: UploadKind = "image";
-  try {
-    const body = (await request.json()) as { kind?: unknown };
-    if (body.kind === "pdf") kind = "pdf";
-  } catch {
-    // Corps absent ou invalide : image par défaut.
-  }
-
-  return NextResponse.json(signUpload(kind), {
+  return NextResponse.json(signUpload(), {
     headers: { "Cache-Control": "no-store" },
   });
 }

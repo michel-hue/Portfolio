@@ -2,7 +2,7 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import tokens from "../../charte/code/tokens.json";
+import { LOGO_TEXT } from "@/lib/constants";
 
 /*
  * Images de partage (Open Graph) aux couleurs de la charte.
@@ -12,10 +12,16 @@ import tokens from "../../charte/code/tokens.json";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const color = Object.fromEntries(tokens.color.tokens.map((t) => [t.name, t.value.dark])) as Record<
-  string,
-  string
->;
+/* Mêmes valeurs que src/styles/tokens.css (Satori ne lit pas les variables CSS). */
+const color: Record<string, string> = {
+  bg: "#e9e6dc",
+  ink: "#0b0b0c",
+  "ink-muted": "#5e5e5a",
+  "ink-subtle": "#5e5e5a",
+  line: "#c6c2b4",
+  accent: "#a24b2b",
+  "on-accent": "#ffffff",
+};
 
 const fontsDir = join(process.cwd(), "assets", "og-fonts");
 const fontsPromise = Promise.all([
@@ -25,16 +31,15 @@ const fontsPromise = Promise.all([
 ]);
 
 type OgContent = {
-  /** Sur-titre en mono capitales. */
+  /** Ligne de contexte au-dessus du titre. */
   eyebrow: string;
-  /** Titre principal (le point final accent est ajouté). */
+  /** Titre principal. */
   title: string;
   /** Ligne du bas (nom · ville). */
   footer: string;
-  shortName: string;
 };
 
-export async function renderOgImage({ eyebrow, title, footer, shortName }: OgContent) {
+export async function renderOgImage({ eyebrow, title, footer }: OgContent) {
   const [regular, semibold, mono] = await fontsPromise;
   const long = title.length > 48;
   const words = title.trim().split(/\s+/);
@@ -50,14 +55,13 @@ export async function renderOgImage({ eyebrow, title, footer, shortName }: OgCon
           justifyContent: "space-between",
           padding: "72px 80px",
           background: color.bg,
-          backgroundImage: `radial-gradient(circle at 100% 0%, ${color["accent-glow"]}, transparent 55%)`,
           color: color.ink,
           fontFamily: "Geist",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", fontSize: 40, fontWeight: 600, letterSpacing: "-0.04em" }}>
-            {shortName}
+            {LOGO_TEXT}
             <span style={{ color: color.accent }}>.</span>
           </div>
           <div
@@ -83,10 +87,7 @@ export async function renderOgImage({ eyebrow, title, footer, shortName }: OgCon
           <div
             style={{
               display: "flex",
-              fontFamily: "Geist Mono",
-              fontSize: 22,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
+              fontSize: 28,
               color: color["ink-muted"],
             }}
           >
@@ -103,16 +104,12 @@ export async function renderOgImage({ eyebrow, title, footer, shortName }: OgCon
               letterSpacing: "-0.035em",
             }}
           >
-            {/* Un mot par élément pour le retour à la ligne ; le point reste collé au dernier mot. */}
-            {words.slice(0, -1).map((word, i) => (
+            {/* Un mot par élément pour le retour à la ligne. */}
+            {words.map((word, i) => (
               <span key={i} style={{ marginRight: "0.24em" }}>
                 {word}
               </span>
             ))}
-            <span style={{ display: "flex" }}>
-              {words.at(-1)}
-              <span style={{ color: color.accent }}>.</span>
-            </span>
           </div>
         </div>
 

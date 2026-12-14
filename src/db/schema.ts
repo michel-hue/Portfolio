@@ -1,5 +1,6 @@
 import {
   boolean,
+  customType,
   index,
   integer,
   jsonb,
@@ -25,6 +26,17 @@ const timestamps = {
     .defaultNow()
     .$onUpdate(() => new Date()),
 };
+
+/**
+ * Octets bruts (bytea). Envoyés en hexadécimal « \\x… » pour passer tels quels
+ * par le pilote HTTP de Neon ; relus en Buffer quel que soit le format renvoyé.
+ */
+const bytea = customType<{ data: Buffer; driverData: string | Buffer }>({
+  dataType: () => "bytea",
+  toDriver: (value) => `\\x${value.toString("hex")}`,
+  fromDriver: (value) =>
+    Buffer.isBuffer(value) ? value : Buffer.from(String(value).replace(/^\\x/, ""), "hex"),
+});
 
 /** Profil — une seule ligne. */
 export const profile = pgTable("profile", {
@@ -60,7 +72,7 @@ export const projects = pgTable(
     slug: text("slug").notNull().unique(),
     title: text("title").notNull(),
     category: text("category", { enum: PROJECT_CATEGORIES }).notNull(),
-    /** Cadre du projet : « Chez Syabe Technologies », « Projet d'école », « Projet personnel ». */
+    /** Cadre du projet : « Stage chez Syabe Technologies », « Projet d'école », « Projet personnel ». */
     context: text("context"),
     summary: text("summary").notNull(),
     intro: text("intro"),
@@ -78,7 +90,7 @@ export const projects = pgTable(
     docsUrl: text("docs_url"),
     sourceUrl: text("source_url"),
     published: boolean("published").notNull().default(false),
-    /** Sert aussi au numéro affiché « 01 », « 02 »… */
+    /** Ordre d'affichage. */
     order: integer("order").notNull().default(0),
     ...timestamps,
   },
@@ -136,6 +148,19 @@ export const certifications = pgTable("certifications", {
   order: integer("order").notNull().default(0),
 });
 
+/**
+ * PDF d’une certification sans lien en ligne (ex. certificat d’école), déposé
+ * depuis l’admin et servi sur /certifications/{id}. Supprimé avec la certification.
+ */
+export const certificationFiles = pgTable("certification_files", {
+  certificationId: integer("certification_id")
+    .primaryKey()
+    .references(() => certifications.id, { onDelete: "cascade" }),
+  data: bytea("data").notNull(),
+  size: integer("size").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 /** Formulaire de contact. */
 export const messages = pgTable(
   "messages",
@@ -171,3 +196,11 @@ export const loginAttempts = pgTable(
   },
   (t) => [index("login_attempts_ip_created_idx").on(t.ipHash, t.createdAt)],
 );
+
+/** CV PDF servi sur /cv.pdf — une seule ligne (id = 1), déposée depuis l’admin. */
+export const resume = pgTable("resume", {
+  id: integer("id").primaryKey().default(1),
+  data: bytea("data").notNull(),
+  size: integer("size").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

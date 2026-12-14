@@ -9,7 +9,6 @@ export const contentType = "image/png";
 export default async function Image() {
   const profile = await getProfile();
   return renderOgImage({
-    shortName: profile.shortName,
     eyebrow: `${profile.role} · ${profile.city}`,
     title: profile.heroTitle,
     footer: `${profile.fullName} · ${profile.city}, ${profile.country}`,

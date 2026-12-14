@@ -3,9 +3,9 @@
  * Source : CV d'Archange YEBOUET + textes fixes des maquettes.
  *
  * Règles de contenu :
- * - aucun nom de client n'est publié ; les projets réalisés chez Syabe
- *   Technologies sont décrits de façon neutre ;
- * - seules les contributions d'Archange sont présentées ;
+ * - les projets Syabe Technologies sont ceux du stage (15 sept. 2025 – 16 sept. 2026) :
+ *   projets clients réalisés en équipe, client et nom du produit final anonymisés ;
+ * - pour ces projets, seule la contribution d'Archange est présentée ;
  * - pas de téléphone ni de quartier.
  *
  * ATTENTION : le script VIDE les tables de contenu (profil, projets, compétences,
@@ -24,7 +24,7 @@ if (!url) throw new Error("DATABASE_URL manquante (.env.local).");
 
 const db = drizzle(neon(url), { schema });
 
-const SYABE = "Chez Syabe Technologies";
+const SYABE = "Stage chez Syabe Technologies";
 const SCHOOL = "Projet d'école";
 const PERSONAL = "Projet personnel";
 
@@ -37,12 +37,12 @@ const profileData: typeof schema.profile.$inferInsert = {
   timezone: "GMT",
   heroTitle: "Je construis des produits web nets",
   heroIntro:
-    "De la base de données à l'interface, je livre des applications simples à utiliser et simples à maintenir.",
+    "De la base de données à l'interface, je livre des applications faciles à utiliser et à maintenir.",
   aboutTitle: "Basé à Abidjan, je travaille partout.",
   aboutShort:
-    "Je développe des applications web et mobiles chez Syabe Technologies depuis 2025, en parallèle d'une licence en E-Administration et Transformation Digitale. J'aime les interfaces claires et le code facile à reprendre. En équipe, je pose des questions tôt et je livre par petites étapes.",
+    "Développeur web et mobile, en licence E-Administration et Transformation Digitale. J'aime les interfaces claires et le code facile à reprendre. En équipe, je pose des questions tôt et je livre par petites étapes.",
   aboutLong:
-    "Je suis étudiant à l'Université Virtuelle de Côte d'Ivoire, en licence E-Administration et Transformation Digitale. Depuis 2025, je développe chez Syabe Technologies les interfaces Angular et les applications Flutter de plateformes métier, et je contribue aux API NestJS qui les servent. À côté, je construis mes propres projets avec Nuxt.js et Flutter. Ce qui m'intéresse : des formulaires qui guident au lieu de bloquer, des données cohérentes, du code testé.",
+    "Je suis YEBOUET Koffi Désiré Archange, étudiant en informatique à l’Université Virtuelle de Côte d’Ivoire, spécialisé en E-Administration et Transformation Digitale. Passionné par le développement web et mobile, je m’intéresse à la conception de solutions numériques innovantes. Créatif, rigoureux et orienté résultats, je suis animé par la curiosité, l’apprentissage continu et le goût du challenge.",
   email: "archangeyebouet5@gmail.com",
   githubUrl: "https://github.com/michel-hue",
   linkedinUrl: null,
@@ -81,26 +81,26 @@ const projectData: NewProject[] = [
     category: "Web",
     context: SYABE,
     summary:
-      "Plateforme où les consignataires déposent leurs manifestes maritimes et aériens, pour une administration publique.",
+      "Projet client de Syabe Technologies, réalisé en équipe pendant mon stage : une plateforme où les consignataires déposent leurs manifestes maritimes et aériens.",
     technologies: ["Angular", "NestJS", "PostgreSQL"],
-    role: "Développeur front-end",
+    role: "Stagiaire développeur front-end dans l'équipe projet.",
     year: 2025,
     features: [
       {
         title: "Formulaires réactifs",
-        description: "Saisie des manifestes avec validation au fil de la frappe.",
+        description: "J'ai développé les formulaires de saisie des manifestes, avec validation au fil de la frappe.",
       },
       {
         title: "Dépôt de fichiers",
-        description: "Téléversement par glisser-déposer.",
+        description: "J'ai réalisé le téléversement des fichiers par glisser-déposer.",
       },
       {
         title: "Sécurité côté client",
-        description: "Intercepteurs JWT et routage protégé.",
+        description: "J'ai mis en place les intercepteurs JWT et le routage protégé.",
       },
       {
         title: "API et tests",
-        description: "Contributions à l'API NestJS et écriture de tests.",
+        description: "J'ai contribué à l'API NestJS et écrit des tests.",
       },
     ],
     published: true,
@@ -112,22 +112,22 @@ const projectData: NewProject[] = [
     category: "Web",
     context: SYABE,
     summary:
-      "Deux plateformes, pour les agents et pour les opérateurs économiques, qui gèrent dossiers et rendez-vous de visite.",
+      "Projet client de Syabe Technologies, réalisé en équipe pendant mon stage : deux plateformes, pour les agents et pour les opérateurs économiques, qui gèrent dossiers et rendez-vous de visite.",
     technologies: ["Angular", "NestJS"],
-    role: "Développeur front-end",
+    role: "Stagiaire développeur front-end dans l'équipe projet.",
     year: 2025,
     features: [
       {
         title: "Deux interfaces",
-        description: "Front Angular de la plateforme agents et de la plateforme opérateurs.",
+        description: "J'ai développé le front Angular de la plateforme agents et de la plateforme opérateurs.",
       },
       {
         title: "Validation hiérarchique",
-        description: "Suivi des dossiers à chaque étape du circuit de validation.",
+        description: "J'ai réalisé le suivi des dossiers à chaque étape du circuit de validation.",
       },
       {
         title: "API et tests",
-        description: "Contributions à l'API NestJS et écriture de tests.",
+        description: "J'ai contribué à l'API NestJS et écrit des tests.",
       },
     ],
     published: true,
@@ -139,35 +139,42 @@ const projectData: NewProject[] = [
     category: "Mobile",
     context: SYABE,
     summary:
-      "Application mobile de pointage par sessions pour des agents de terrain, avec sélection des coéquipiers.",
+      "Projet client de Syabe Technologies, réalisé en équipe pendant mon stage : une application mobile de pointage par sessions pour des agents de terrain, avec sa plateforme web.",
     technologies: ["Flutter", "Angular", "NestJS"],
-    role: "Développeur mobile",
+    role: "Stagiaire développeur mobile et front-end dans l'équipe projet.",
     year: 2025,
     features: [
       {
         title: "Application mobile",
-        description: "Développement de l'application Flutter de pointage.",
+        description: "J'ai développé l'application Flutter de pointage, avec la sélection des coéquipiers.",
       },
       {
         title: "Spécifications",
-        description: "Rédaction des user stories et des spécifications fonctionnelles du pointage.",
+        description: "J'ai rédigé les user stories et les spécifications fonctionnelles du pointage.",
       },
       {
         title: "Plateforme web",
-        description: "Développement de plusieurs modules de la plateforme Angular.",
+        description: "J'ai développé plusieurs modules de la plateforme Angular.",
       },
     ],
     published: true,
     order: 4,
   },
   {
-    slug: "alfalq",
-    title: "ALFALQ",
+    slug: "lecture-coran",
+    title: "Lecture du Coran",
     category: "Mobile",
     context: SYABE,
-    summary: "Application mobile de lecture du Coran avec les heures de prière.",
+    summary:
+      "Projet client de Syabe Technologies, réalisé en équipe pendant mon stage : une application mobile de lecture du Coran avec les heures de prière.",
     technologies: ["Flutter"],
-    role: "Développeur mobile",
+    role: "Stagiaire développeur mobile dans l'équipe projet.",
+    features: [
+      {
+        title: "Application mobile",
+        description: "J'ai participé au développement de l'application Flutter.",
+      },
+    ],
     published: true,
     order: 5,
   },
@@ -176,18 +183,19 @@ const projectData: NewProject[] = [
     title: "Suivi d'élevage",
     category: "Web",
     context: SYABE,
-    summary: "Module de production bovine d'une plateforme de suivi d'élevage : sujets et déclarations de maladie.",
+    summary:
+      "Projet client de Syabe Technologies, réalisé en équipe pendant mon stage : une plateforme de suivi d'élevage, dont j'ai développé une partie du module de production bovine.",
     technologies: ["Angular", "NestJS"],
-    role: "Développeur front-end",
+    role: "Stagiaire développeur front-end dans l'équipe projet.",
     year: 2025,
     features: [
       {
         title: "Déclaration de maladie",
-        description: "Fenêtre de déclaration depuis la fiche de l'animal.",
+        description: "J'ai développé la fenêtre de déclaration depuis la fiche de l'animal.",
       },
       {
         title: "Contrôles de saisie",
-        description: "Cohérence entre date de naissance et date de déclaration.",
+        description: "J'ai ajouté les contrôles de cohérence entre date de naissance et date de déclaration.",
       },
     ],
     published: true,
@@ -300,10 +308,10 @@ const skillData: { name: string; description: string; skills: [string, boolean][
 
 const experienceData: (typeof schema.experiences.$inferInsert)[] = [
   {
-    period: "2025 — auj.",
-    title: "Développeur web et mobile · Syabe Technologies",
+    period: "Sept. 2025 — sept. 2026",
+    title: "Stage de développeur web et mobile · Syabe Technologies",
     description:
-      "Fronts Angular, application mobile Flutter et contributions aux API NestJS de plateformes métier.",
+      "Stage d'un an, du 15 septembre 2025 au 16 septembre 2026. Au sein de l'équipe, j'ai développé des interfaces Angular et des applications Flutter pour des projets clients, et contribué aux API NestJS.",
     kind: "work",
     order: 1,
   },

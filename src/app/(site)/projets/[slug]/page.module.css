@@ -1,133 +1,124 @@
-.intro {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  padding-top: var(--space-16);
-  padding-bottom: var(--space-12);
+/* mx-auto max-w-5xl px-6 pb-28 pt-32 md:px-10 (référence). */
+.page {
+  margin-inline: auto;
+  max-width: 64rem;
+  padding: 8rem 1.5rem 7rem;
 }
 
 .back {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
+  display: inline-block;
+  margin-bottom: 3rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
   color: var(--ink-muted);
-  font-size: 15px;
-  line-height: 20px;
-  font-weight: 500;
-  text-decoration: none;
+  transition: color 0.15s;
 }
 
 .back:hover {
   color: var(--ink);
 }
 
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.title {
-  max-width: 820px;
-}
-
-.lead {
-  max-width: 640px;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+.label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ink-muted);
 }
 
 .facts {
-  padding-bottom: var(--space-16);
+  margin-top: 4rem;
 }
 
-.cover {
-  padding-bottom: 96px;
+.fact {
+  display: grid;
+  gap: 0.5rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1.5rem;
 }
 
-.sections {
-  padding-bottom: var(--space-16);
+.fact:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.block {
+  margin-top: 4rem;
+}
+
+.result {
+  margin-top: 1rem;
+  max-width: 42rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 
 .gallery {
+  margin-top: 1rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-  gap: var(--space-6);
-  padding-bottom: var(--space-32);
+  gap: 1rem;
 }
 
-/* ---- Projet suivant ---- */
-
-.pager {
+.shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 1rem;
   background: var(--surface);
-  border-top: 1px solid var(--line);
 }
 
-.pagerInner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-6);
-  padding-block: var(--space-16);
+.shotImage {
+  object-fit: cover;
+  object-position: top center;
 }
 
-.pagerCard {
-  flex: 1 1 320px;
+.next {
+  margin-top: 7rem;
+  border-block: 1px solid var(--line);
+}
+
+.nextLink {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-8);
-  background: var(--surface-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  color: var(--ink);
-  text-decoration: none;
-  transition:
-    transform var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
+  gap: 0.75rem;
+  padding-block: 3rem;
 }
 
-.pagerCard:hover {
-  color: var(--ink);
-  transform: translateY(-4px);
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-raised);
-}
-
-.pagerNext {
-  align-items: flex-end;
-  text-align: right;
-}
-
-.pagerLabel {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-subtle);
-}
-
-.pagerTitle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 20px;
-  line-height: 28px;
+.nextTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
+  transition: transform 0.5s ease-out;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pagerCard:hover {
-    transform: none;
+.nextLink:hover .nextTitle {
+  transform: translateX(0.75rem);
+}
+
+@media (min-width: 48rem) {
+  .page {
+    padding-inline: 2.5rem;
+  }
+
+  .fact {
+    grid-template-columns: 10rem 1fr;
+    gap: 1.5rem;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nextTitle {
+    font-size: 3.75rem;
   }
 }

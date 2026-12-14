@@ -1,43 +1,25 @@
-/* Archange — charte graphique (tokens). Copie de charte/code/tokens.css.
-   Seul changement : les polices viennent du paquet `geist` (next/font),
-   exposées via --font-geist-sans / --font-geist-mono sur <html>. */
-:root, [data-theme="light"] {
-  --bg: #f8f5f0;
-  --surface: #f2ede5;
-  --surface-raised: #fffdfa;
-  --line: #e7e0d6;
-  --line-strong: #8c8277;
-  --ink: #26221d;
-  --ink-muted: #655c53;
-  --ink-subtle: #73695f;
-  --accent: #a24b2b;
-  --accent-soft: #f5e3da;
-  --on-accent: #ffffff;
-  --accent-glow: rgba(162, 75, 43, 0.07);
-  --focus-ring: var(--accent);
-  --danger: #9e2a2b;
-  --warning: #7f5a0f;
-  --shadow-raised: 0 1px 2px rgba(38, 34, 29, 0.05), 0 12px 32px rgba(38, 34, 29, 0.08);
-}
-[data-theme="dark"] {
-  --bg: #1f1c19;
-  --surface: #26221e;
-  --surface-raised: #2d2924;
-  --line: #3a352f;
-  --line-strong: #7f766c;
-  --ink: #efe9e1;
-  --ink-muted: #b7aea3;
-  --ink-subtle: #9e958a;
-  --accent: #e3997e;
-  --accent-soft: #3d2b22;
-  --on-accent: #2a150c;
-  --accent-glow: rgba(227, 153, 126, 0.08);
-  --focus-ring: var(--accent);
-  --danger: #f2a39b;
-  --warning: #e2bf76;
-  --shadow-raised: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px rgba(0, 0, 0, 0.3);
-}
+/* Tokens — copie de la référence (portfolio18), accent remplacé par le terracotta.
+   Un seul thème. Les polices viennent de next/font/google (variables posées sur <html>). */
 :root {
+  --bg: #e9e6dc;
+  --surface: #dedacd;
+  --line: #c6c2b4;
+  --ink: #0b0b0c;
+  --ink-muted: #5e5e5a;
+  --accent: #a24b2b;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+
+  /* Dérivés (utilisés par l'admin et quelques composants). */
+  --surface-raised: #f1efe8;
+  --line-strong: #8f8b7f;
+  --ink-subtle: #5e5e5a;
+  --accent-soft: #ecd6cc;
+  --accent-glow: rgba(162, 75, 43, 0.08);
+  --focus-ring: var(--ink);
+  --warning: #7f5a0f;
+  --shadow-raised: 0 1px 2px rgba(11, 11, 12, 0.05), 0 12px 32px rgba(11, 11, 12, 0.08);
+
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -56,13 +38,16 @@
   --dur-slow: 700ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --font-sans: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
-.display { font-family: var(--font-sans); font-size: 64px; line-height: 68px; font-weight: 600; letter-spacing: -0.035em; }
-.h1 { font-family: var(--font-sans); font-size: 44px; line-height: 50px; font-weight: 600; letter-spacing: -0.03em; }
-.h2 { font-family: var(--font-sans); font-size: 30px; line-height: 38px; font-weight: 600; letter-spacing: -0.02em; }
-.h3 { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.display { font-family: var(--font-display); font-size: 64px; line-height: 68px; font-weight: 600; letter-spacing: -0.035em; }
+.h1 { font-family: var(--font-display); font-size: 44px; line-height: 50px; font-weight: 600; letter-spacing: -0.03em; }
+.h2 { font-family: var(--font-display); font-size: 30px; line-height: 38px; font-weight: 600; letter-spacing: -0.02em; }
+.h3 { font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
 .body-lg { font-family: var(--font-sans); font-size: 18px; line-height: 30px; font-weight: 400; }
 .body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; }
 .small { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; }

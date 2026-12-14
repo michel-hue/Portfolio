@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { deleteCertification } from "@/actions/admin/content";
 import { DeleteButton } from "@/components/admin/FormParts";
 import { PageHeader } from "@/components/admin/PageHeader";
+import { PdfField } from "@/components/admin/PdfField";
 import { CertificationForm } from "@/components/admin/SimpleForms";
 import styles from "@/components/admin/admin.module.css";
 import forms from "@/components/admin/SimpleForms.module.css";
@@ -37,6 +38,22 @@ export default async function AdminCertificationsPage() {
               <summary>Modifier</summary>
               <CertificationForm certification={item} />
             </details>
+            <PdfField
+              label="Certificat (PDF)"
+              endpoint={`/api/certifications/${item.id}/file`}
+              defaultValue={item.fileUrl}
+              emptyText={
+                item.credentialUrl
+                  ? "Aucun PDF : le bouton du site ouvre le lien de vérification."
+                  : "Aucun PDF ni lien : pas de bouton « Voir la certification » sur le site."
+              }
+              hint={
+                item.credentialUrl
+                  ? "Le lien de vérification reste prioritaire sur le site. PDF, 4 Mo maximum."
+                  : "Pour un certificat sans lien en ligne. Visible publiquement. PDF, 4 Mo maximum."
+              }
+              confirmRemove={`Retirer le PDF de « ${item.name} » ?`}
+            />
           </section>
         ))}
 

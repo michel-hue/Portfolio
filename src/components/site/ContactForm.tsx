@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useRef, useState, useTransition } from "react";
-import { ArrowRight, Check } from "lucide-react";
 import { sendContactMessage } from "@/actions/contact";
 import { MESSAGE_TOPICS, type MessageTopic } from "@/lib/constants";
 import {
@@ -101,18 +100,15 @@ export function ContactForm({ responseTime, email }: { responseTime: string; ema
   if (sent) {
     return (
       <div className={styles.success} role="status">
-        <div className={styles.successIcon} aria-hidden="true">
-          <Check size={28} strokeWidth={1.75} />
-        </div>
-        <h2 className="h2">Message envoyé.</h2>
-        <p className="muted">
+        <h3 className={styles.successTitle}>Ton message est bien parti.</h3>
+        <p className={styles.successText}>
           Merci {sent.firstName}. Je te réponds sous {responseTime} à {sent.email}.
         </p>
         <div className={styles.successActions}>
-          <Button href="/projets" variant="outline">
+          <Button href="#projets" variant="ghost" size="lg" icon="→">
             Voir les projets
           </Button>
-          <Button variant="outline" onClick={reset} className={styles.secondary}>
+          <Button variant="ghost" size="lg" onClick={reset} className={styles.secondary}>
             Écrire un autre message
           </Button>
         </div>
@@ -233,7 +229,7 @@ export function ContactForm({ responseTime, email }: { responseTime: string; ema
       )}
 
       <div className={styles.submit}>
-        <Button type="submit" variant="primary" size="lg" iconEnd={ArrowRight} disabled={pending}>
+        <Button type="submit" variant="primary" size="lg" icon="→" disabled={pending}>
           {pending ? "Envoi…" : "Envoyer le message"}
         </Button>
         <span className={styles.hint}>Réponse sous {responseTime}.</span>

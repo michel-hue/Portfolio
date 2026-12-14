@@ -5,6 +5,8 @@ import styles from "./Button.module.css";
 type Variant =
   /** Fond accent (« Voir les projets », « Écrire un message »). */
   | "primary"
+  /** Filet (variante « ghost » de la référence). */
+  | "ghost"
   /** Contour line-strong (« Me contacter », « Voir le projet »). */
   | "outline"
   /** Contour accent (« Ouvrir l'app »). */
@@ -21,6 +23,8 @@ type CommonProps = {
   size?: "sm" | "md" | "lg";
   iconStart?: IconComponent;
   iconEnd?: IconComponent;
+  /** Symbole texte après le libellé, qui glisse au survol (« → », « ↓ », « ↗ »). */
+  icon?: string;
   className?: string;
 };
 
@@ -46,6 +50,7 @@ export function Button(props: LinkProps | ButtonProps) {
     size = "md",
     iconStart: IconStart,
     iconEnd: IconEnd,
+    icon,
     className,
   } = props;
 
@@ -58,7 +63,12 @@ export function Button(props: LinkProps | ButtonProps) {
       {IconStart && <IconStart size={16} strokeWidth={1.75} aria-hidden="true" />}
       {children}
       {IconEnd && (
-        <IconEnd size={16} strokeWidth={1.75} aria-hidden="true" className={styles.iconEnd} />
+        <IconEnd size={16} strokeWidth={1.75} aria-hidden="true" />
+      )}
+      {icon && (
+        <span className={styles.icon} aria-hidden="true">
+          {icon}
+        </span>
       )}
     </>
   );
@@ -80,7 +90,7 @@ export function Button(props: LinkProps | ButtonProps) {
   const isHttp = /^https?:\/\//.test(href);
   const external = props.external ?? isHttp;
 
-  if (isHttp || href.startsWith("mailto:") || download) {
+  if (isHttp || href.startsWith("mailto:") || href.startsWith("#") || download) {
     return (
       <a
         href={href}

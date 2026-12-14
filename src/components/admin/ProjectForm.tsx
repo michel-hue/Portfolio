@@ -11,7 +11,7 @@ import { TagInput } from "./TagInput";
 import { UploadField } from "./UploadField";
 import styles from "./admin.module.css";
 
-const CONTEXTS = ["Chez Syabe Technologies", "Projet personnel", "Projet d'école"];
+const CONTEXTS = ["Stage chez Syabe Technologies", "Projet personnel", "Projet d'école"];
 
 /** Formulaire complet d'un projet (création si `project` est absent). */
 export function ProjectForm({ project }: { project?: Project }) {

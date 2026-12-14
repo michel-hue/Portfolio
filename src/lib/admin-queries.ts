@@ -1,7 +1,8 @@
 import "server-only";
-import { asc, count, desc, eq } from "drizzle-orm";
+import { asc, count, desc, eq, getTableColumns } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { requireAdmin } from "./auth";
+import { certificationFileUrl } from "./certification-files";
 
 /*
  * Lectures de l'admin : jamais mises en cache, toujours après requireAdmin().
@@ -62,10 +63,21 @@ export async function getAdminExperiences() {
 
 export async function getAdminCertifications() {
   await requireAdmin();
-  return db
-    .select()
+  const rows = await db
+    .select({
+      ...getTableColumns(schema.certifications),
+      fileUpdatedAt: schema.certificationFiles.updatedAt,
+    })
     .from(schema.certifications)
+    .leftJoin(
+      schema.certificationFiles,
+      eq(schema.certificationFiles.certificationId, schema.certifications.id),
+    )
     .orderBy(asc(schema.certifications.order), asc(schema.certifications.id));
+  return rows.map(({ fileUpdatedAt, ...cert }) => ({
+    ...cert,
+    fileUrl: fileUpdatedAt ? certificationFileUrl(cert.id, fileUpdatedAt) : null,
+  }));
 }
 
 export async function getAdminProfile() {

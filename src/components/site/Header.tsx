@@ -1,31 +1,32 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { Logo } from "./Logo";
-import { ThemeToggle } from "./ThemeToggle";
+import { AnimatePresence, motion } from "motion/react";
+import { useActiveSection } from "@/hooks/useActiveSection";
+import { NAVIGATION, SECTION_IDS, toHref } from "@/lib/navigation";
 import styles from "./Header.module.css";
 
-const LINKS = [
-  { href: "/", label: "Accueil" },
-  { href: "/projets", label: "Projets" },
-  { href: "/a-propos", label: "À propos" },
-] as const;
+type HeaderProps = {
+  initials: string;
+  resumeUrl: string | null;
+};
 
-const MOBILE_LINKS = [...LINKS, { href: "/contact", label: "Contact" }] as const;
-
-function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-}
-
-/** Header flottant + menu plein écran sous 640px. */
-export function Header({ shortName }: { shortName?: string }) {
+/** En-tête fixe, transparent en haut de page puis sur fond flouté au défilement : initiales, navigation par ancres, CV, menu mobile plein écran. */
+export function Header({ initials, resumeUrl }: HeaderProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const active = useActiveSection(pathname === "/" ? SECTION_IDS : []);
+
+  // Dès qu’on défile, l’en-tête prend un fond pour ne pas se mêler au contenu.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   // Ferme le menu après une navigation.
   const [lastPath, setLastPath] = useState(pathname);
@@ -34,116 +35,158 @@ export function Header({ shortName }: { shortName?: string }) {
     setOpen(false);
   }
 
+  // Au clic sur un lien du menu, le focus suit la section visée (pas de retour au bouton).
+  const returnFocusRef = useRef(true);
+
   useEffect(() => {
     if (!open) return;
+    const toggle = toggleRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-    const toggleButton = toggleRef.current;
+    returnFocusRef.current = true;
 
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      // Focus piégé entre le bouton « Fermer » et les liens du menu.
+      const overlay = document.getElementById("menu-mobile");
+      const focusables = [toggle, ...(overlay?.querySelectorAll<HTMLElement>("a[href]") ?? [])].filter(
+        (el): el is HTMLElement => Boolean(el),
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
     document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKey);
-      toggleButton?.focus();
+      document.body.style.overflow = previousOverflow;
+      if (returnFocusRef.current) toggle?.focus();
     };
   }, [open]);
 
-  const contactActive = isActive(pathname, "/contact");
+  function chooseLink(href: string) {
+    returnFocusRef.current = false;
+    setOpen(false);
+    // Le focus clavier repart de la section choisie.
+    const target = href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
+    if (target) {
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
+  }
 
   return (
-    <div className={`container ${styles.wrapper}`}>
-      <header className={styles.header}>
-        <Logo name={shortName} />
+    <header className={styles.header} data-scrolled={scrolled && !open ? "" : undefined}>
+      <div className={styles.bar}>
+        <a href={toHref("#top", pathname)} aria-label="Retour en haut de la page" className={styles.logo}>
+          {initials}
+          <span className={styles.dot} />
+        </a>
 
         <nav aria-label="Navigation principale" className={styles.nav}>
-          {LINKS.map((link) => {
-            const active = isActive(pathname, link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={styles.navLink}
-                aria-current={active ? "page" : undefined}
-              >
-                {active && <span className={styles.activeDot} aria-hidden="true" />}
-                {link.label}
-              </Link>
-            );
-          })}
-          <ThemeToggle />
-          <Link
-            href="/contact"
-            className={styles.contact}
-            aria-current={contactActive ? "page" : undefined}
-          >
-            Me contacter
-          </Link>
+          <ul className={styles.navList}>
+            {NAVIGATION.map((item) => {
+              const isActive = active === item.href.slice(1);
+              return (
+                <li key={item.href}>
+                  <a
+                    href={toHref(item.href, pathname)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`link-underline ${styles.navLink}`}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
+
+        {resumeUrl && (
+          <a href={resumeUrl} download target="_blank" rel="noopener noreferrer" className={styles.cv}>
+            CV <span aria-hidden="true">↓</span>
+          </a>
+        )}
 
         <button
           ref={toggleRef}
           type="button"
-          className={styles.menuButton}
+          onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="menu-mobile"
-          onClick={() => setOpen(true)}
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          data-open={open ? "" : undefined}
+          className={styles.toggle}
         >
-          <Menu size={20} strokeWidth={1.75} aria-hidden="true" />
-          <span>Menu</span>
+          <span aria-hidden="true" className={styles.burger}>
+            <span className={styles.line} />
+            <span className={styles.line} />
+          </span>
         </button>
-      </header>
+      </div>
 
-      {open && (
-        <div
-          id="menu-mobile"
-          className={styles.overlay}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu"
-        >
-          <div className={styles.overlayTop}>
-            <Logo name={shortName} />
-            <button
-              ref={closeRef}
-              type="button"
-              className={styles.menuButton}
-              onClick={() => setOpen(false)}
-            >
-              <X size={20} strokeWidth={1.75} aria-hidden="true" />
-              <span>Fermer</span>
-            </button>
-          </div>
-          <nav aria-label="Navigation mobile" className={styles.overlayNav}>
-            {MOBILE_LINKS.map((link) => {
-              const active = isActive(pathname, link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={styles.overlayLink}
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => setOpen(false)}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="menu-mobile"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            data-lenis-prevent
+            className={styles.overlay}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <nav aria-label="Navigation mobile" className={styles.overlayNav}>
+              <ul className={styles.overlayList}>
+                {NAVIGATION.map((item, index) => (
+                  <motion.li
+                    key={item.href}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: 0.08 + index * 0.05 }}
+                  >
+                    <a
+                      href={toHref(item.href, pathname)}
+                      onClick={() => chooseLink(toHref(item.href, pathname))}
+                      className={styles.overlayLink}
+                    >
+                      {item.label}
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+              {resumeUrl && (
+                <motion.a
+                  href={resumeUrl}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.overlayCv}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.4, delay: 0.08 + NAVIGATION.length * 0.05 }}
                 >
-                  {link.label}
-                  {active && (
-                    <span className={styles.overlayDot} aria-hidden="true">
-                      .
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-          <div className={styles.overlayBottom}>
-            <span>Thème</span>
-            <ThemeToggle />
-          </div>
-        </div>
-      )}
-    </div>
+                  Télécharger mon CV <span aria-hidden="true">↓</span>
+                </motion.a>
+              )}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }
