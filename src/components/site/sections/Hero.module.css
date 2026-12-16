@@ -1,7 +1,6 @@
 .hero {
   position: relative;
   display: flex;
-  min-height: 100svh;
   flex-direction: column;
   overflow: hidden;
 }
@@ -18,10 +17,8 @@
   display: flex;
   width: 100%;
   max-width: 80rem;
-  flex: 1;
   flex-direction: column;
-  justify-content: center;
-  padding: 7rem 1.5rem 3rem;
+  padding: calc(13rem + 30px) 1.5rem calc(3.5rem + 10px);
 }
 
 .title {
